@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
-#  Cool finds: links you want to share on your /me page.
-#  Add new ones at the TOP. Copy the example, remove the # at the
+#  Cool finds: links I want to share on my /me page.
+#  Add new ones at the TOP. 
 #  start of each line, and fill it in.
 #
 #  title: what the link is        (required)
@@ -9,7 +9,12 @@
 #  tag:   an emoji or a word       (optional, e.g. 📚, 🎬, 🔐, "design")
 # ─────────────────────────────────────────────────────────────
 
-# - title: "Name of the thing"
-#   url: "https://example.com/the-thing"
-#   note: "Why I love it, in one line."
-#   tag: "📚"
+title: "Bored"
+url: "https://www.bored.com/"
+note: "doomscrolling with links to any topic you can think of"
+tag: "📚"
+
+title: "Google Arts and Culture"
+url: "https://artsandculture.google.com/"
+note: "Celebrate arts and culture in a well curated google format"
+tag: "🖼️"
