@@ -100,6 +100,28 @@ extra_head: '<link rel="stylesheet" href="/assets/css/me.css"><script>try{if(loc
       {% else %}<p class="muted">Nothing yet. Check back soon!</p>{% endif %}
     </section>
 
+    <section class="box" aria-labelledby="finds-h">
+      <h2 class="box-h" id="finds-h">Victoria's Cool Finds</h2>
+      {% assign finds = site.data.links %}
+      {% if finds and finds.size > 0 %}
+      <ul class="finds">
+        {% for l in finds limit:10 %}
+        {% assign parts = l.url | split: "/" %}
+        <li>
+          {% if l.tag %}<span class="find-tag" aria-hidden="true">{{ l.tag }}</span>{% endif %}
+          <span class="find-body">
+            <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.title }}</a>
+            <span class="find-host">{{ parts[2] | remove_first: "www." }}</span>
+            {% if l.note %}<span class="find-note">{{ l.note }}</span>{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">Collecting cool stuff… check back soon!</p>
+      {% endif %}
+    </section>
+
     <section class="box" aria-labelledby="blurbs-h">
       <h2 class="box-h" id="blurbs-h">Victoria's Blurbs</h2>
       <h3 class="blurb-h">About me:</h3>

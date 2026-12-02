@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────────────────────
+#  Cool finds: links you want to share on your /me page.
+#  Add new ones at the TOP. Copy the example, remove the # at the
+#  start of each line, and fill it in.
+#
+#  title: what the link is        (required)
+#  url:   the full link           (required, starts with https://)
+#  note:  one line on why it's cool (optional)
+#  tag:   an emoji or a word       (optional, e.g. 📚, 🎬, 🔐, "design")
+# ─────────────────────────────────────────────────────────────
+
+# - title: "Name of the thing"
+#   url: "https://example.com/the-thing"
+#   note: "Why I love it, in one line."
+#   tag: "📚"
