@@ -1,13 +1,8 @@
-# ─────────────────────────────────────────────────────────────
-#  Your /me page. Edit anything here, commit, and it updates.
-#  Lines starting with # are notes to you; they never show up.
-# ─────────────────────────────────────────────────────────────
-
 display_name: "Victoria ✨"
 headline: "Securing things by day, writing love stories by night."
 photo: /resources/images/victoria-portrait.jpg
 
-# Change this whenever you like
+# Change this whenever
 mood: "inspired"
 mood_emoji: "😊"
 last_updated: "December 2026"
@@ -18,67 +13,66 @@ details:
   - label: Here for
     value: "Networking, book recs, good stories"
   - label: Hometown
-    value: "Frederick, Maryland"
+    value: "DMV"
   - label: Roots
     value: "Sierra Leone 🇸🇱"
   - label: Zodiac
-    value: "—"                 # fill in or delete this item
+    value: "Capricorn"                 
   - label: Occupation
     value: "Cybersecurity · IT & security support"
 
 currently:
   - label: Reading
-    value: "—"                 # e.g. "The Seven Husbands of Evelyn Hugo"
+    value: "The Seven Husbands of Evelyn Hugo"                 
   - label: Writing
     value: "Before I Say Yes, a Valentine's romance screenplay"
   - label: Watching
-    value: "—"
+    value: "It's Okay to not be Okay - KDrama"
   - label: Listening to
-    value: "—"
+    value: "Chrismas Playlist all year round"
   - label: Studying for
     value: "CompTIA Security+"
 
 about_me: >
-  I'm a cybersecurity graduate who likes fixing things and explaining them plainly.
-  I'm also a screenwriter in progress, and I'm happiest with a good book or a Nollywood
-  movie and a notebook nearby. I notice what characters wear on the page, and
-  I'll tell you about it.
+  I'm a cybersecurity graduate who is practicing how to fix things.
+  I'm also a screenwriter in progress - for fun for now that is, and I'm happiest with a good book or a Nollywood
+  movie and a notebook nearby. 
 
 who_id_like_to_meet: >
-  Writers, readers, filmmakers, and anyone who's turned a side project into a real thing.
-  Also: whoever is hiring for help desk, SOC, or IAM. 👀
+  Tech girlies, Writers, readers, filmmakers, and anyone who's turned a side project into a real thing.
+  Also: whoever is hiring for help desk, SOC, or IAM roles.  👀
 
 interests:
   - label: General
     value: "Storytelling, fashion, building things on the internet"
   - label: Books
-    value: "—"                 # genres or favorite authors
+    value: "Romance + a side of drama"                
   - label: Film
-    value: "Nollywood, romance, slow-burn drama"
+    value: "Nollywood, romance, slow-burn kdramas"
   - label: Screenwriting
     value: "Romance, rom-coms and heavy dramas"
   - label: Television
-    value: "—"
-  - label: Heroes
-    value: "—"
+    value: "Not currently watching "
+  - label: Hero
+    value: "My Lord and Savior Jesus Emmanuel Christ"
 
-# Your Top 8 — favorite books and films. Keep it to 8.
+# My Top 8 — favorite books and films.  
 # type: book or film   ·   note: optional one-liner shown on hover
 top8:
-  - { title: "Favorite book #1", by: "Author", type: book }
-  - { title: "Favorite book #2", by: "Author", type: book }
-  - { title: "Favorite book #3", by: "Author", type: book }
-  - { title: "Favorite book #4", by: "Author", type: book }
-  - { title: "Favorite film #1", by: "Director", type: film }
-  - { title: "Favorite film #2", by: "Director", type: film }
+  - { title: "The Coldest Winter Ever", by: "Sister Soulja", type: book }
+  - { title: "Midnight", by: "Sister Souljah", type: book }
+  - { title: "Luster", by: "Raven Leilani", type: book }
+  - { title: "Nearly All The Men in Lagos are Mad", by: "Damilare Kuku", type: book }
+  - { title: "All Lord of Rings", by: "Peter Jackson", type: film }
+  - { title: "X - Men", by: "Bret Ratner", type: film }
   - { title: "Favorite film #3", by: "Director", type: film }
   - { title: "Favorite film #4", by: "Director", type: film }
 
 # Shown as "Profile song" — text only (no auto-playing music, promise)
 profile_song:
-  title: "—"
-  artist: "—"
-  link: ""                     # optional Spotify / YouTube link
+  title: "All For You"
+  artist: "Janet Jackson"
+  link: "https://www.youtube.com/watch?v=J551f-TyqjY"                     
 
 # Buttons in the "Contact Victoria" box
 contact:
