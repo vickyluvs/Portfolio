@@ -8,7 +8,7 @@
 <meta property="og:title" content="Victoria Smith — Cybersecurity & IT Support">
 <meta property="og:description" content="Cybersecurity graduate in Maryland. Forensics labs and hands-on small business security work.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vickyluvs.github.io/Portfolio/">
+<meta property="og:url" content="https://victoriasmith.dev/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -229,6 +229,16 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
   .js .reveal{opacity:1;transform:none}
   .portrait{transform:none !important}
 }
+.nav-sep{width:1px;height:16px;background:var(--line);align-self:center}
+@media (max-width:980px){.nav ul{gap:14px}.nav ul a{font-size:13.5px}}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;height:34px;padding:0 14px;font:inherit;font-size:13px;cursor:pointer;margin-left:auto;margin-right:8px}
+@media (max-width:720px){
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+  header.nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 14px;box-shadow:0 12px 24px -16px rgba(0,0,0,.35)}
+  header.nav.open ul li a{display:block;padding:10px 4px;font-size:16px}
+  header.nav.open .nav-sep{width:auto;height:1px;margin:6px 0}
+  header.nav .wrap{position:relative}
+}
 </style>
 </head>
 <body>
@@ -236,7 +246,7 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">victoria<span>@</span>smith:~</a>
-    <ul>
+    <ul id="navList">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -244,7 +254,11 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
       <li><a href="#skills">Skills</a></li>
       <li><a href="#terminal">Terminal</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="nav-sep" aria-hidden="true"></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/me/">Me</a></li>
     </ul>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">☰ Menu</button>
     <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
   </div>
 </header>
@@ -276,7 +290,7 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
           <button class="portrait" id="portrait" type="button" aria-pressed="false" aria-label="Photo of Victoria Smith. Press to flip the card and say hi.">
             <span class="portrait-inner">
               <span class="face front">
-                <img src="resources/images/victoria-portrait.png" alt="" width="720" height="960" fetchpriority="high">
+                <img src="resources/images/victoria-portrait.jpg" alt="" width="720" height="960" fetchpriority="high">
                 <span class="glare" aria-hidden="true"></span>
                 <span class="status"><span class="pulse" aria-hidden="true"></span>Open to work</span>
               </span>
@@ -454,17 +468,17 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
       <p class="muted" style="margin:-16px 0 24px;max-width:640px">Before cybersecurity I built front-end projects — useful today for reading web traffic, working with APIs, and knowing how a site is put together.</p>
       <div class="webdev">
         <div class="mini">
-          <img src="https://vickyluvs.github.io/Portfolio/resources/images/weather-app.png" alt="Weather app screenshot" loading="lazy">
+          <img src="resources/images/weather-app.png" alt="Weather app screenshot" loading="lazy">
           <div><h3>Weather app</h3><p>Live forecasts and multilingual greetings from two APIs via Axios.</p>
             <div class="links"><a href="https://github.com/vickyluvs/my_weather_app" target="_blank" rel="noopener">Code</a><a href="https://puffycloudsweatherapp.netlify.app/" target="_blank" rel="noopener">Live</a></div></div>
         </div>
         <div class="mini">
-          <img src="https://vickyluvs.github.io/Portfolio/resources/images/randomquoteimg.png" alt="Quote generator screenshot" loading="lazy">
+          <img src="resources/images/randomquoteimg.png" alt="Quote generator screenshot" loading="lazy">
           <div><h3>Random quote generator</h3><p>Fetches and displays content from an external API.</p>
             <div class="links"><a href="https://github.com/vickyluvs/Random-Quote-Generator" target="_blank" rel="noopener">Code</a><a href="https://adailydoseofquotes.netlify.app/" target="_blank" rel="noopener">Live</a></div></div>
         </div>
         <div class="mini">
-          <img src="https://vickyluvs.github.io/Portfolio/resources/images/mangatagallo.png" alt="Jewelry store site screenshot" loading="lazy">
+          <img src="resources/images/mangatagallo.png" alt="Jewelry store site screenshot" loading="lazy">
           <div><h3>Mangata Gallo jewelry store</h3><p>Responsive, mobile-first storefront in pure HTML and CSS.</p>
             <div class="links"><a href="https://github.com/vickyluvs/Mangata_Gallo-_Jewelry_store" target="_blank" rel="noopener">Code</a><a href="https://mangatagallojewelrystore.netlify.app/" target="_blank" rel="noopener">Live</a></div></div>
         </div>
@@ -660,6 +674,13 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
   line(['g','Welcome to victoriasmith.dev'],['d','  (v1.0)']);
   line('Type ',['c','help'],' to see commands, or tap one below.');
   blank();
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('header.nav'), b=document.getElementById('menuBtn'); if(!nav||!b) return;
+  b.addEventListener('click',function(){ var o=nav.classList.toggle('open'); b.setAttribute('aria-expanded',o?'true':'false'); });
+  nav.querySelectorAll('ul a').forEach(function(a){ a.addEventListener('click',function(){ nav.classList.remove('open'); b.setAttribute('aria-expanded','false'); }); });
 })();
 </script>
 </body>

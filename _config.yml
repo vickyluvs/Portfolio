@@ -1,0 +1,31 @@
+# Site settings — GitHub Pages builds this site with Jekyll automatically.
+title: Victoria Smith
+description: Cybersecurity, books, film, and whatever I'm into this week.
+author: Victoria Smith
+url: "https://victoriasmith.dev"
+baseurl: ""
+
+# Blog post URLs look like /blog/2026/12/my-post-title/
+permalink: /blog/:year/:month/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed      # RSS feed at /feed.xml
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - HOW-TO-EDIT.md
+  - .vscode
+  - script.js
+  - resources/style.css

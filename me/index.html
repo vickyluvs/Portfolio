@@ -1,0 +1,152 @@
+---
+layout: default
+title: Me
+description: Victoria's corner of the internet. What I'm reading, writing and watching, my Top 8, and a running journal.
+body_class: me-page
+extra_head: '<link rel="stylesheet" href="/assets/css/me.css"><script>try{if(localStorage.getItem("vibe")==="2006")document.documentElement.setAttribute("data-vibe","2006");}catch(e){}</script>'
+---
+{% assign me = site.data.me %}
+
+<div class="space-bar">
+  <span class="space-logo">victoria<b>space</b></span>
+  <span class="space-links"><a href="/">Home</a> | <a href="/blog/">Blog</a> | <a href="/#projects">Projects</a> | <a href="/#contact">Contact</a></span>
+</div>
+
+<div class="vibe-row">
+  <p class="eyebrow">whoami --verbose</p>
+  <button class="vibe-btn" id="vibeBtn" type="button" aria-pressed="false">
+    <span class="on-2026">✨ Turn on 2006 mode</span>
+    <span class="on-2006">⏏ Back to 2026</span>
+  </button>
+</div>
+
+<div class="profile-grid">
+
+  <!-- ============ LEFT COLUMN ============ -->
+  <div class="col">
+
+    <section class="box profile-box" aria-labelledby="pname">
+      <h1 id="pname" class="pname">{{ me.display_name }}</h1>
+      <div class="profile-top">
+        <img src="{{ me.photo }}" alt="Victoria Smith" width="150" height="188">
+        <div class="profile-facts">
+          <p class="headline">"{{ me.headline }}"</p>
+          <p class="mood"><b>Mood:</b> {{ me.mood }} {{ me.mood_emoji }}</p>
+          <p class="online"><span class="dot"></span> Online now!</p>
+          <p class="small muted">Last updated: {{ me.last_updated }}</p>
+        </div>
+      </div>
+      {% if me.profile_song.title and me.profile_song.title != "—" %}
+      <p class="song">🎵 <b>Profile song:</b>
+        {% if me.profile_song.link != "" %}<a href="{{ me.profile_song.link }}" target="_blank" rel="noopener">{{ me.profile_song.title }}, {{ me.profile_song.artist }}</a>{% else %}{{ me.profile_song.title }}, {{ me.profile_song.artist }}{% endif %}
+      </p>
+      {% endif %}
+    </section>
+
+    <section class="box" aria-labelledby="contact-h">
+      <h2 class="box-h" id="contact-h">Contacting Victoria</h2>
+      <div class="contact-grid">
+        <a href="mailto:{{ me.contact.email }}">✉️ Send Message</a>
+        <a href="{{ me.contact.linkedin }}" target="_blank" rel="noopener">➕ Add to Network</a>
+        <a href="{{ me.contact.github }}" target="_blank" rel="noopener">🐙 See My Code</a>
+        <a href="/blog/">📝 Read My Blog</a>
+      </div>
+    </section>
+
+    <section class="box" aria-labelledby="details-h">
+      <h2 class="box-h" id="details-h">Victoria's Details</h2>
+      <table class="kv">
+        {% for d in me.details %}{% if d.value and d.value != "—" %}
+        <tr><th scope="row">{{ d.label }}:</th><td>{{ d.value }}</td></tr>
+        {% endif %}{% endfor %}
+      </table>
+    </section>
+
+    <section class="box" aria-labelledby="cur-h">
+      <h2 class="box-h" id="cur-h">Currently…</h2>
+      <table class="kv">
+        {% for c in me.currently %}{% if c.value and c.value != "—" %}
+        <tr><th scope="row">{{ c.label }}:</th><td>{{ c.value }}</td></tr>
+        {% endif %}{% endfor %}
+      </table>
+    </section>
+
+    <section class="box" aria-labelledby="int-h">
+      <h2 class="box-h" id="int-h">Victoria's Interests</h2>
+      <table class="kv interests">
+        {% for i in me.interests %}{% if i.value and i.value != "—" %}
+        <tr><th scope="row">{{ i.label }}</th><td>{{ i.value }}</td></tr>
+        {% endif %}{% endfor %}
+      </table>
+    </section>
+
+  </div>
+
+  <!-- ============ RIGHT COLUMN ============ -->
+  <div class="col">
+
+    <section class="box network">
+      <p><b>Victoria is in your extended network.</b></p>
+    </section>
+
+    <section class="box" aria-labelledby="latest-h">
+      <h2 class="box-h" id="latest-h">Victoria's Latest Blog Entries <a class="view-all" href="/blog/">[View All]</a></h2>
+      {% if site.posts.size > 0 %}
+      <ul class="latest">
+        {% for post in site.posts limit:5 %}
+        <li><a href="{{ post.url }}">{{ post.title }}</a> <span class="muted">({{ post.date | date: "%b %-d" }})</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="muted">Nothing yet. Check back soon!</p>{% endif %}
+    </section>
+
+    <section class="box" aria-labelledby="blurbs-h">
+      <h2 class="box-h" id="blurbs-h">Victoria's Blurbs</h2>
+      <h3 class="blurb-h">About me:</h3>
+      <p>{{ me.about_me | strip | newline_to_br }}</p>
+      <h3 class="blurb-h">Who I'd like to meet:</h3>
+      <p>{{ me.who_id_like_to_meet | strip | newline_to_br }}</p>
+    </section>
+
+    <section class="box" aria-labelledby="top8-h">
+      <h2 class="box-h" id="top8-h">Victoria's Top 8 <span class="muted small">(books &amp; films)</span></h2>
+      <ol class="top8">
+        {% for f in me.top8 limit:8 %}
+        <li title="{{ f.note | default: f.title }}">
+          <span class="tile" aria-hidden="true">{% if f.type == "film" %}🎬{% else %}📖{% endif %}</span>
+          <span class="t-title">{{ f.title }}</span>
+          <span class="t-by">{{ f.by }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="box" aria-labelledby="journal-h">
+      <h2 class="box-h" id="journal-h">Victoria's Journal</h2>
+      {% for e in site.data.journal %}
+      <article class="entry">
+        <p class="entry-date">{{ e.date | date: "%A, %B %-d, %Y" }}</p>
+        {% if e.mood %}<p class="entry-mood">Current mood: <i>{{ e.mood }}</i></p>{% endif %}
+        <p>{{ e.text | strip | newline_to_br }}</p>
+      </article>
+      {% endfor %}
+    </section>
+
+  </div>
+</div>
+
+<p class="marquee-wrap" aria-hidden="true"><span class="marquee">★ thanks for visiting my page ★ come back soon ★ xoxo, Victoria ★ thanks for visiting my page ★ come back soon ★ xoxo, Victoria ★</span></p>
+
+<script>
+(function(){
+  var root=document.documentElement, b=document.getElementById('vibeBtn');
+  function sync(){ b.setAttribute('aria-pressed', root.getAttribute('data-vibe')==='2006' ? 'true' : 'false'); }
+  sync();
+  b.addEventListener('click',function(){
+    var on = root.getAttribute('data-vibe')==='2006';
+    if(on) root.removeAttribute('data-vibe'); else root.setAttribute('data-vibe','2006');
+    try{ localStorage.setItem('vibe', on ? '2026' : '2006'); }catch(e){}
+    sync();
+  });
+})();
+</script>

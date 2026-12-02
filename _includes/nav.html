@@ -1,0 +1,13 @@
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">victoria<span>@</span>smith:~</a>
+    <ul id="navList">
+      <li><a href="/#projects">Work</a></li>
+      <li><a href="/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a></li>
+      <li><a href="/me/"{% if page.url contains '/me/' %} aria-current="page"{% endif %}>Me</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">☰ Menu</button>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>

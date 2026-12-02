@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────────────────────
+#  Your journal: short, quick entries (longer things go in the blog).
+#  Add new entries at the TOP. Copy an existing one and change it.
+#  mood is optional. A blank line inside text starts a new paragraph.
+# ─────────────────────────────────────────────────────────────
+
+- date: 2026-12-02
+  mood: "proud 🥹"
+  text: >
+    Launched victoriasmith.dev as a real personal site tonight: blog, this page, the works.
+
+- date: 2026-12-01
+  mood: "determined"
+  text: >
+    Bought my own domain. Fought DNS. DNS lost. 💅

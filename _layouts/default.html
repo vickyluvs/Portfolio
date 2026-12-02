@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+{{ page.extra_head }}
+</head>
+<body class="{{ page.body_class }}">
+{% include nav.html %}
+<main id="top">
+  <div class="wrap">
+{{ content }}
+  </div>
+</main>
+<footer>© {{ site.time | date: "%Y" }} Victoria Smith · Frederick, MD · <a href="/feed.xml" style="color:inherit">RSS</a></footer>
+{% include theme-toggle.html %}
+</body>
+</html>

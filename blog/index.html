@@ -1,0 +1,27 @@
+---
+layout: default
+title: Blog
+description: Writing on cybersecurity, books, film and screenwriting, by Victoria Smith.
+---
+<div class="page-head">
+  <p class="eyebrow">ls blog/</p>
+  <h1>Blog</h1>
+  <p class="lede">Notes on security work, the books I can't stop talking about, and the films and scripts I'm working on.</p>
+</div>
+{% if site.posts.size > 0 %}
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <div class="post-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      {% if post.tags.size > 0 %}<span class="tags">{% for t in post.tags %}<span>{{ t }}</span>{% endfor %}</span>{% endif %}
+    </div>
+    <a class="title" href="{{ post.url }}">{{ post.title }}</a>
+    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-note">First post coming soon.</p>
+{% endif %}
+<div style="height:48px"></div>
