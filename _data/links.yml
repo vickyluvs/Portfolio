@@ -9,12 +9,12 @@
 #  tag:   an emoji or a word       (optional, e.g. 📚, 🎬, 🔐, "design")
 # ─────────────────────────────────────────────────────────────
 
-title: "Bored"
-url: "https://www.bored.com/"
-note: "doomscrolling with links to any topic you can think of"
-tag: "📚"
+- title: "Bored"
+  url: "https://www.bored.com/"
+  note: "doomscrolling with links to any topic you can think of"
+  tag: "📚"
 
-title: "Google Arts and Culture"
-url: "https://artsandculture.google.com/"
-note: "Celebrate arts and culture in a well curated google format"
-tag: "🖼️"
+- title: "Google Arts and Culture"
+  url: "https://artsandculture.google.com/"
+  note: "Celebrate arts and culture in a well curated google format"
+  tag: "🖼️"
