@@ -91,6 +91,9 @@ ul.bul li::marker{color:var(--accent)}
 .card .bul{font-size:15px;margin-top:12px}
 .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
 .stack span{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.card .more{margin:14px 0 0;font-family:var(--mono);font-size:13.5px}
+.card .more a{text-decoration:none}
+.card .more a:hover{text-decoration:underline}
 .feature-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
 @media (max-width:820px){.feature-grid{grid-template-columns:1fr}}
 .term{font-family:var(--mono);font-size:13px;background:#17131a;color:#e9e1e6;border-radius:10px;padding:18px;line-height:1.8;overflow-x:auto}
