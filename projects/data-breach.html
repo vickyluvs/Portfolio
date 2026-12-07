@@ -1,0 +1,88 @@
+---
+layout: default
+title: "Insider Threat: Data Exposure & Log Investigation"
+description: "An authorized UMGC lab simulating an insider breach: scanning an internal web server with Nmap, Nikto and Dirb, finding exposed sensitive data, then confirming the activity in packet captures and Apache logs."
+permalink: /projects/data-breach/
+extra_head: '<style>.writeup .lede{max-width:700px}.writeup figure{margin:0 0 10px}.writeup figure img{width:100%}.writeup figcaption{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:8px}.callout{background:var(--accent-soft);border-radius:12px;padding:16px 20px;margin:0 0 24px;font-size:15px}.callout b{color:var(--accent)}.kv{font-family:var(--mono);font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 28px}</style>'
+---
+<article class="post writeup">
+  <p><a class="back" href="/#projects" style="font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none">← back to projects</a></p>
+  <p class="eyebrow" style="margin-top:28px">cat projects/data-breach.md</p>
+  <h1>Insider Threat: Data Exposure &amp; Log Investigation</h1>
+  <p class="lede">An authorized lab simulating a breach from inside the network: I scanned an internal web server, found unprotected sensitive data, and then switched to the defender's seat to trace exactly what I'd done in the packet capture and the server logs.</p>
+
+  <div class="kv">
+    <span><b style="color:var(--mint)">Course</b> &nbsp;UMGC cybersecurity coursework</span>
+    <span><b style="color:var(--mint)">Tools</b> &nbsp;Parrot OS · Nmap · Nikto · Dirb · Wireshark · Apache logs · awk</span>
+    <span><b style="color:var(--mint)">Target</b> &nbsp;Ubuntu web server</span>
+  </div>
+
+  <div class="callout"><b>Authorized lab only.</b> Every step was performed against a deliberately vulnerable practice server in an isolated academic lab, with permission. The "sensitive" data shown is fake test data created for the exercise — no real cardholder information was involved.</div>
+
+  <div class="post-body">
+    <h2>The scenario</h2>
+    <p>An insider - someone already on the internal network - sits at a Parrot OS machine (10.4.5.25) and goes after an internal Ubuntu web server (10.4.5.200). The goal is to show how quickly common, free tools can turn "I'm just on the network" into "I'm reading sensitive files," and then to prove the whole thing is sitting in the logs the whole time.</p>
+
+    <h2>1 · Reconnaissance</h2>
+    <p>I started with an aggressive Nmap scan to see what the server was running. It came back with FTP (21), SSH (22), telnet (23) and — the one that matters — an outdated <strong>Apache 2.4.41</strong> web server on port 80.</p>
+    <figure>
+      <img src="/resources/images/breach-lab/01-recon-nmap.png" alt="Nmap aggressive scan of 10.4.5.200 showing open ports 21, 22, 23 and Apache 2.4.41 on port 80" loading="lazy">
+      <figcaption>nmap -A 10.4.5.200 - open ports and service versions, including Apache 2.4.41.</figcaption>
+    </figure>
+
+    <h2>2 · Enumerating the web server</h2>
+    <p>Next I ran Nikto, a web-server scanner, against port 80. It flagged the outdated Apache, missing security headers, and — importantly — a <code>/backup/</code> directory with directory indexing enabled, meaning its contents were browsable.</p>
+    <figure>
+      <img src="/resources/images/breach-lab/02-nikto-scan.png" alt="Nikto results showing outdated Apache, missing headers, and a browsable /backup/ directory" loading="lazy">
+      <figcaption>Nikto flags the outdated server, missing headers, and a listable <code>/backup/</code> directory.</figcaption>
+    </figure>
+
+    <h2>3 · Finding what shouldn't be there</h2>
+    <p>To confirm, I used Dirb to brute-force directory names against the server. It found the <code>/backup/</code> directory and reported it as <strong>listable</strong> — a clear red flag. Folders like this aren't linked anywhere public, but they're trivial to discover and often hold exactly what they sound like.</p>
+    <figure>
+      <img src="/resources/images/breach-lab/03-dirb-backup.png" alt="Dirb output showing the /backup/ directory found and marked as listable" loading="lazy">
+      <figcaption>Dirb discovers <code>/backup/</code> and warns the directory is listable.</figcaption>
+    </figure>
+
+    <h2>4 · The exposed data</h2>
+    <p>Opening <code>http://10.4.5.200/backup/backup.html</code> in the browser showed the payoff: a page of test credit-card records, served with <strong>no authentication at all</strong>. Any insider on the network could reach it. That's the whole breach — not a clever exploit, just sensitive data left open.</p>
+    <figure>
+      <img src="/resources/images/breach-lab/04-exposed-cards.png" alt="Browser showing an unauthenticated internal page listing test credit card numbers" loading="lazy">
+      <figcaption>The unauthenticated backup page — fake test card data, reachable by anyone on the network.</figcaption>
+    </figure>
+
+    <h2>5 · Catching it on the wire</h2>
+    <p>Then I switched to the defensive side. Wireshark had been capturing the whole session, so I filtered the traffic for each tool. The scanners announce themselves: the HTTP requests carry a user-agent of <code>Nmap Scripting Engine</code>, making the scan easy to spot in the capture.</p>
+    <figure>
+      <img src="/resources/images/breach-lab/05-wireshark-capture.png" alt="Wireshark filtered on frames containing nmap, showing HTTP requests with the Nmap Scripting Engine user-agent" loading="lazy">
+      <figcaption>Wireshark filtered on the scan traffic - the Nmap Scripting Engine user-agent is right there in the request.</figcaption>
+    </figure>
+
+    <h2>6 · The logs don't lie</h2>
+    <p>The Apache access log records every request - source IP, timestamp, requested URL and response code. Grepping the log for the tool names surfaced each scan, all coming from the attacker's IP (10.4.5.25), with full timestamps and response codes.</p>
+    <figure>
+      <img src="/resources/images/breach-lab/06-apache-logs.png" alt="Apache access log entries from 10.4.5.25 with the Nmap Scripting Engine user-agent" loading="lazy">
+      <figcaption>Apache access log — the scan requests from 10.4.5.25, tool and all.</figcaption>
+    </figure>
+
+    <h2>7 · Pinpointing the access</h2>
+    <p>Finally I used <code>awk</code> to pull just the fields that matter - the source IP and the requested URL - so the signal stands out from thousands of log lines. That isolated the requests to <code>/backup/</code> and <code>/backup/backup.html</code>, all from the same address: proof of who accessed the exposed data and what they took.</p>
+    <figure>
+      <img src="/resources/images/breach-lab/07-awk-analysis.png" alt="awk extracting source IP and requested URL, showing the backup directory and backup.html accessed from one IP" loading="lazy">
+      <figcaption>awk isolates source IP + requested URL - the <code>/backup/</code> access from a single address.</figcaption>
+    </figure>
+
+    <h2>What I'd recommend to fix it</h2>
+    <ul>
+      <li><strong>Remove or restrict the backup folders.</strong> They don't belong in the web root; lock them down or move them off the server entirely.</li>
+      <li><strong>Patch and harden Apache.</strong> Update from the outdated version, disable directory indexing, and add the missing security headers.</li>
+      <li><strong>Centralize logging and alerting</strong> so scanning behavior like this triggers an alert instead of sitting unnoticed in a local log.</li>
+      <li><strong>Run regular vulnerability assessments and audits</strong> to catch exposures like this before someone else does.</li>
+    </ul>
+
+    <h2>What this project shows</h2>
+    <p>This one covers the full loop - recon and discovery on the attacker's side, then packet and log analysis on the defender's side. It pairs with my <a href="/projects/smb-exploitation/">SMB exploitation write-up</a> (gaining access) and my <a href="/#demo">Windows Event Log forensics project</a> (investigating after the fact).</p>
+  </div>
+
+  <p style="margin-top:32px"><a class="back" href="/#projects" style="font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none">← back to projects</a></p>
+</article>
