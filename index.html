@@ -380,6 +380,14 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
         </article>
 
         <article class="card">
+          <p class="tag">Insider threat · log analysis</p>
+          <h3>Insider threat: data exposure &amp; log investigation</h3>
+          <p>An authorized lab: scanned an internal web server with Nmap, Nikto and Dirb, found unprotected sensitive data, then traced the whole attack in Wireshark and the Apache logs with awk.</p>
+          <div class="stack"><span>Parrot OS</span><span>Nikto</span><span>Dirb</span><span>Wireshark</span><span>Apache logs</span></div>
+          <p class="more"><a href="/projects/data-breach/">Read the write-up →</a></p>
+        </article>
+
+        <article class="card">
           <p class="tag">Forensics · incident response</p>
           <h3>Network forensics &amp; incident response labs</h3>
           <p>Coursework in a lab environment covering both sides of an incident.</p>
@@ -649,6 +657,7 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
     },
     projects:function(){
       line('  ▸ SMB/Samba exploitation & credential recovery  ',['a','write-up','/projects/smb-exploitation/']);
+      line('  ▸ Insider threat: data exposure & log investigation  ',['a','write-up','/projects/data-breach/']);
       line('  ▸ Windows Event Log forensics: simulated attack investigation  ',['a','watch','#demo']);
       line('  ▸ Network forensics & incident response labs  ',['a','details','#projects']);
       line('  ▸ 25-point cyber hygiene checklist  ',['a','details','#projects']);
