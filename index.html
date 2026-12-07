@@ -372,6 +372,14 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
       <div class="grid">
 
         <article class="card">
+          <p class="tag">Offensive security · penetration testing</p>
+          <h3>SMB/Samba exploitation &amp; credential recovery</h3>
+          <p>An authorized lab: scanned a target's SMB service, exploited the Samba username map script in Metasploit to get a root shell, and recovered credentials with John the Ripper — then wrote up how to prevent it.</p>
+          <div class="stack"><span>Kali Linux</span><span>Nmap</span><span>Metasploit</span><span>John the Ripper</span></div>
+          <p class="more"><a href="/projects/smb-exploitation/">Read the write-up →</a></p>
+        </article>
+
+        <article class="card">
           <p class="tag">Forensics · incident response</p>
           <h3>Network forensics &amp; incident response labs</h3>
           <p>Coursework in a lab environment covering both sides of an incident.</p>
@@ -640,6 +648,7 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
       line(['d','  more → '],['a','#experience','#experience']);
     },
     projects:function(){
+      line('  ▸ SMB/Samba exploitation & credential recovery  ',['a','write-up','/projects/smb-exploitation/']);
       line('  ▸ Windows Event Log forensics: simulated attack investigation  ',['a','watch','#demo']);
       line('  ▸ Network forensics & incident response labs  ',['a','details','#projects']);
       line('  ▸ 25-point cyber hygiene checklist  ',['a','details','#projects']);
