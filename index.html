@@ -93,6 +93,7 @@ p+p{margin-top:14px}
 ul.bul{padding-left:20px}
 ul.bul li{margin:7px 0}
 ul.bul li::marker{color:var(--accent)}
+.role + .role{margin-top:20px}
 
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -347,6 +348,20 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
           <li><strong>Access reviews:</strong> built a 25-point checklist covering things like account access, 2-step verification and old accounts, and use it to audit each client's setup.</li>
           <li><strong>Documentation:</strong> record every engagement with an intake form, asset inventory, scope of work, written authorization and a plain-English findings report.</li>
           <li><strong>Follow-up:</strong> run periodic check-ins with clients, and write short security-awareness notes explaining current scams and threats.</li>
+        </ul>
+      </article>
+      <article class="role">
+        <div class="role-top">
+          <h3>Operations Manager</h3>
+          <span class="role-meta">5+ years</span>
+        </div>
+        <span class="org">CVS Health · Retail &amp; pharmacy operations</span>
+        <ul class="bul">
+          <li><strong>Data protection &amp; compliance:</strong> enforced privacy and compliance procedures for customer and pharmacy information, including how records are handled, stored and disposed of.</li>
+          <li><strong>Payment &amp; asset security:</strong> oversaw cash handling, register controls and loss-prevention procedures, and escalated suspicious activity through the proper channels.</li>
+          <li><strong>Access &amp; onboarding:</strong> onboarded and trained new team members, making sure people had the access their role needed, and nothing they didn't.</li>
+          <li><strong>Incident response:</strong> handled issues as they happened on the floor, from system and equipment problems to policy violations, and documented them for follow-up.</li>
+          <li><strong>Audits &amp; procedures:</strong> prepared the store for internal audits and kept operating procedures consistent across shifts.</li>
         </ul>
       </article>
     </section>
@@ -618,6 +633,10 @@ footer{padding:32px 0 48px;text-align:center;font-family:var(--mono);font-size:1
       line('  ▸ Found and removed a former employee\'s lingering access');
       line('  ▸ Access reviews with a 25-point checklist');
       line('  ▸ Plain-English support & documentation for non-technical owners');
+      line(['y','Operations Manager, CVS Health'],['d','  5+ years']);
+      line('  ▸ Privacy & compliance for customer and pharmacy information');
+      line('  ▸ Register controls, loss prevention & escalation');
+      line('  ▸ Onboarding, role-based access & audit readiness');
       line(['d','  more → '],['a','#experience','#experience']);
     },
     projects:function(){
